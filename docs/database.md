@@ -2,6 +2,8 @@
 
 Database name: configured via `MONGODB_DATABASE` env var (default: `hkjc`).
 
+**Module II design only:** [5DF schema](5df_database.md) · [Graphviz diagram](5df_database.jpg). Proposed football data lives separately from these HKJC collections. Live snapshots preserve five-minute samples; completed games use one final plus any changed revisions. The 24-hour check does not duplicate an identical final.
+
 ## Collections Overview
 
 | Collection | Type | Purpose | Upsert Key |

@@ -8,12 +8,12 @@ The bot runs as a **rule-based scheduled service**: instead of blindly polling a
 
 ## Long-Term Vision (4 Modules)
 
-This project is **Module I** of a larger system. See `docs/project_tracker.md` for the full roadmap:
+This project is **Module I** of a larger system. See `docs/project_modules_high_level.md` for the full roadmap:
 
 | Module | Purpose | Status |
 | ------ | ------- | ------ |
 | **I - HKJC Odds Crawler** | Fetch & store odds data from HKJC GraphQL API | **In Progress** (Phase 1 complete) |
-| II - 3rd Party Events | Crawl live match events (corner kicks, goals, etc.) from a 3rd party API | Not started (API TBD) |
+| II - 5DF football data | Historical finals, five-minute live samples and post-match corrections | Design approved, not implemented |
 | III - ML & Analytics | Backtesting, strategy analysis, odds-vs-events correlation | Not started |
 | IV - Bet Placement | Playwright-based automated betting (optional, carries ToS risks) | Not started |
 
@@ -55,7 +55,10 @@ HKJCScrapper/
 │   └── main.py              # CLI entry point (--once or service mode)
 ├── tests/                   # pytest test suite
 ├── docs/
-│   ├── project_tracker.md   # High-level 4-module roadmap
+│   ├── project_modules_high_level.md  # Four-module roadmap
+│   ├── 5df_api_guide.md       # Provider reference
+│   ├── 5df_database.md        # Proposed schema and diagram
+│   ├── 5df_implementation_plan.md  # Approved collection policy
 │   ├── project_plan.md      # Detailed Module I plan with verification steps
 │   ├── hkjc_api_guide.txt   # Full API guide (Chinese) explaining GraphQL endpoints
 │   └── api/
@@ -361,7 +364,7 @@ Note: `POLL_INTERVAL_SECONDS` and `ODDS_TYPES` are no longer global — they are
 
 - **CLAUDE.md auto-update**: User requested that CLAUDE.md is updated at the end of every conversation to preserve context for future AI agent sessions.
 - **MongoDB confirmed over time-series DB**: Discussed whether to use TimescaleDB/InfluxDB. Decided MongoDB is sufficient — use native time-series collections (MongoDB 5.0+) for `odds_history`. Data volume (~200K docs/day peak) is well within MongoDB's capability. InfluxDB rejected because HKJC data is deeply nested (Match → foPools → lines → combinations → selections) — flattening for InfluxDB would lose structure and add complexity.
-- **3rd party API for Module II**: Not yet decided. Schema should include enough match metadata (team names, kickoff time, tournament code) to enable fuzzy matching with external data sources later.
+- **Module II provider**: 5DollarFootballAPI (5DF). See `docs/5df_implementation_plan.md` and `docs/5df_database.md` for the agreed modes, FT + 15 min final, FT + 24 h change-only revision check and versioned links. Pro coverage is not yet verified.
 - **Match ID alignment across modules**: Will use `team name + match date + kickoff time` for cross-module matching. Timezone normalization is critical — all timestamps should be stored/compared in a consistent timezone (UTC or HK time +08:00).
 - **Module IV legal note**: HKJC ToS prohibits bot interaction. Module IV should be isolated and optional. Modules I-III designed to work standalone, producing signals a human could act on.
 - **Module IV tech**: Playwright + `playwright-stealth` chosen over Selenium. Faster, better anti-detection, native async. Fully automated (no human confirmation step).

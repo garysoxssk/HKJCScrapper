@@ -19,7 +19,7 @@ A complete system for football betting analytics: crawl HKJC odds and 3rd party 
    ┌─────────────────────────────────────┐
    │          MongoDB (shared)           │
    │  matches_current | odds_history     │
-   │  watch_rules     | match_events     │
+   │  watch_rules | football_snapshots   │
    └──────────────────┬──────────────────┘
                       │
                       ▼
@@ -61,37 +61,15 @@ A complete system for football betting analytics: crawl HKJC odds and 3rd party 
 
 ---
 
-## Module II - 3rd Party Football Events Crawler [NOT STARTED]
+## Module II — 5DF football collection [DESIGN APPROVED · NOT IMPLEMENTED]
 
-**Goal**: Capture live match events (corner kicks, goals, cards, substitutions) with timestamps from an external API, and align them with HKJC match data for combined analysis.
+**Source:** 5DollarFootballAPI (5DF) for fixture events and match statistics. Module I remains the HKJC odds source. Store typed home/away metrics and ordered events under `football_snapshots.core`, with provider-specific JSON extensions and separate replayable captures.
 
-**Data source**: TBD — candidates include football-data.org, API-Football, SportMonks, or similar.
+- Backfill finished games once (`FINAL_ONLY`), using expanded batch requests. Verify Pro entitlement and full current-season coverage before importing; no subscription or import is assumed.
+- Future Premier League, La Liga, Champions League and A-League Men games: `LIVE_AND_FINAL` every five minutes while live, final at FT + 15 minutes, check for corrections at FT + 24 hours. `FINAL_WITH_RECONCILIATION` skips live polls. Unchanged checks do not duplicate finals.
+- Approve a cross-reference using competition, team identities and UTC kickoff. Store match minute separately from observed UTC availability. A retrospective timeline cannot establish the precise wall-clock time of the fifth corner or its executable CHL price.
 
-**Key features**:
-- Crawl live events during matches: corner kicks (with minute), goals, cards, substitutions
-- Store events in MongoDB with precise timestamps (minute of match + wall-clock time)
-- Align with Module I data using `team name + match date + kickoff time` (timezone-normalized)
-- Enable queries like "what were the CHL odds when the 5th corner was taken?"
-
-**Data schema** (preliminary):
-```json
-{
-  "matchId": "<HKJC match ID or cross-reference key>",
-  "event_type": "corner_kick",
-  "minute": 23,
-  "team": "home",
-  "timestamp": "ISODate",
-  "source": "api-football"
-}
-```
-
-**Cross-module dependency**: Module I must store enough match metadata (team names, kickoff time, tournament) to enable fuzzy matching with the 3rd party API's match identifiers.
-
-**Match alignment strategy**:
-- HKJC uses its own match IDs (e.g. `50062906`) which won't exist in external APIs
-- Alignment key: `home team name + away team name + match date + kickoff time`
-- Timezone normalization is critical — HKJC uses `+08:00` (Hong Kong time); 3rd party APIs may use UTC
-- Team name normalization may be needed (e.g. "Man Utd" vs "Manchester United")
+See [5DF manual](5df_api_guide.md), [schema](5df_database.md), [diagram](5df_database.jpg) and [implementation plan](5df_implementation_plan.md).
 
 ---
 
@@ -100,7 +78,7 @@ A complete system for football betting analytics: crawl HKJC odds and 3rd party 
 **Goal**: Analyse historical odds and match events to find profitable patterns, build predictive models, and backtest strategies.
 
 **Key features**:
-- Time-aligned data joins: correlate odds movements (Module I) with live events (Module II) at any point during a match
+- Time-aligned data joins: correlate odds movements (Module I) with the latest eligible live observations (Module II), respecting availability and quote age
 - Strategy exploration: identify patterns like "CHL odds drop after 3 consecutive corners in 5 minutes"
 - Backtesting framework: replay historical data through strategies to evaluate profitability
 - Risk analysis: drawdown, variance, Kelly criterion for stake sizing
@@ -110,7 +88,7 @@ A complete system for football betting analytics: crawl HKJC odds and 3rd party 
 
 **Data requirements from Module I & II**:
 - `odds_history` with granular timestamps (time-series collection)
-- `match_events` with per-minute event data
+- `football_snapshots.core.events` for the timeline known at the decision cutoff; live observations for cumulative feature changes
 - Ability to query: "for match X, give me all odds snapshots and events between minute 20 and minute 45"
 
 **Output**: Signals/recommendations stored in MongoDB (e.g. `signals` collection), consumable by Module IV or by a human.

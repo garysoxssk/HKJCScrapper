@@ -1,5 +1,7 @@
 # HKJCScrapper - Command Reference
 
+**Planned, not available yet:** [Module II command design](5df_implementation_plan.md) covers one-time 5DF fetches, historical imports, live collection rules and final reconciliation. Existing HKJC commands below are unchanged.
+
 ## Running the Bot
 
 ### Service Mode (default)

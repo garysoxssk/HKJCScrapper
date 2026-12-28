@@ -11,8 +11,8 @@ Fetches football match odds from Hong Kong Jockey Club's GraphQL API using a **r
 
 **Status**: Phase 8 complete (scheduler + entry point). Milestone 2 reached -- full rule-based pipeline running end-to-end.
 
-### Module II - 3rd Party Football Events Crawler [NOT STARTED]
-Captures live match events (corner kicks, goals, cards, substitutions) with timestamps from an external API. Aligns with HKJC match data using team names + kickoff time for combined analysis.
+### Module II — 5DF football collection [DESIGN APPROVED · NOT IMPLEMENTED]
+The [collection plan](docs/5df_implementation_plan.md) uses 5DollarFootballAPI (5DF) for historical finals and five-minute live samples. Capture the final at FT + 15 minutes, check at FT + 24 hours and retain changes as revisions. See the [API guide](docs/5df_api_guide.md), [MongoDB design](docs/5df_database.md) and [diagram](docs/5df_database.jpg).
 
 ### Module III - Machine Learning & Data Analytics [NOT STARTED]
 Analyzes historical odds and match events to find profitable patterns, builds predictive models, and backtests strategies. Produces actionable signals like "bet CHL High when X condition is met at odds > Y".
@@ -35,7 +35,7 @@ Optionally automates bet placement on HKJC using Playwright + stealth mode. **No
     │  matches_current               │
     │  odds_history (time-series)    │
     │  watch_rules                   │
-    │  match_events                  │
+    │  football_snapshots (planned)  │
     └────────────┬───────────────────┘
                  │
                  ▼
@@ -230,7 +230,7 @@ uv run pytest
   - Smart scheduling: before kickoff, at halftime, or continuous during match
   - Two-layer scheduler minimizes API calls while ensuring comprehensive coverage
 
-- **Module II** (Planned): Integrates live match events (corners, goals) from 3rd party APIs
+- **Module II** (Planned): 5DF football events and statistics, linked to HKJC odds without overwriting prior observations
   - Aligns with HKJC data via team names + kickoff time
 
 - **Module III** (Planned): Machine learning for pattern recognition and backtesting

@@ -530,7 +530,10 @@ HKJCScrapper/
 │   └── main.py              # Entry point (--once or service mode)
 ├── tests/
 ├── docs/
-│   ├── project_tracker.md   # High-level 4-module roadmap
+│   ├── project_modules_high_level.md  # Four-module roadmap
+│   ├── 5df_api_guide.md       # Provider reference
+│   ├── 5df_database.md        # Proposed schema and diagram
+│   ├── 5df_implementation_plan.md  # Approved collection policy
 │   ├── project_plan.md      # This file
 │   ├── commands.md           # CLI command reference
 │   ├── database.md           # MongoDB schema documentation

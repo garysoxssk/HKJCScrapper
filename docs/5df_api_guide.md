@@ -133,6 +133,14 @@ Quota is shared across keys. No separate daily/monthly pool on standard plans. M
 - Errors: `success: 0` with `error.code`, `message` and `request_id`. Check HTTP status before treating an empty list as no fixtures. Check `notice` for plan filtering. [1][2]
 - `301 league_moved`: resolve `error.canonical_id`. `400`: fix parameters. `401`: check credentials. `403 insufficient_plan`: change query or entitlement, not retries. `429`: respect `Retry-After`. For transient server failures, use bounded backoff. [1][2]
 
+## Project policy and dated access check
+
+Our [collection plan](5df_implementation_plan.md) uses one final per historical game, not one request per game. Batch by league with `include=events,stats`; one expanded page can cover 50 matches. For future games, collect five-minute live samples plus a final at FT + 15 minutes. Recheck at FT + 24 hours and append a [new final revision](5df_database.md) only for a meaningful change. These are project choices, not 5DF delivery guarantees.
+
+**EPL check on 2026-12-28 (Free):** `season=26/27&status=finished&order=asc` on `/leagues/4160026622/fixtures` returned 120 distinct finished fixtures over two unexpanded pages, starting 10 October. Explicit August and September month windows returned 403. The [provider's EPL coverage report](https://5dollarfootballapi.com/docs/data-quality/4160026622.json) then listed 169 finished games starting 22 August, a gap of 49. These are dated counts, not a permanent cutoff. A successful season query alone does not establish full coverage.
+
+Pro activation and a new season audit are pending. Verify the earliest round, all pages, finished fixture IDs and field completeness before importing. League-wide statistics coverage does not guarantee xG for each game. Final data cannot recreate five-minute historical samples. [5][8][11]
+
 ## Research checks before backtesting
 
 1. Map 5DF fixture IDs to HKJC IDs using competition, normalized home/away names and UTC kickoff. Review ambiguous matches and reschedules. Never join on team names alone.

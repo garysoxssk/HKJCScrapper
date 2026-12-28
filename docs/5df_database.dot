@@ -1,0 +1,60 @@
+// Graphviz DOT • design only. Render with: dot -Tjpg docs/5df_database.dot -o docs/5df_database.jpg
+digraph Football {
+  graph [bgcolor="#0B1425", pad=0.34, ranksep=0.46, nodesep=0.50, dpi=180,
+         fontname="Arial", fontcolor="#EDF5FF", labelloc=t, splines=polyline,
+         label=<<FONT POINT-SIZE="13" COLOR="#67DECE"><B>HKJC  /  MODULE II     +     MONGODB     /     PROPOSED</B></FONT><BR/>
+                <FONT POINT-SIZE="28"><B>Football data &amp; odds</B></FONT><BR/>
+                <FONT POINT-SIZE="14" COLOR="#B7C6DB">Backfill once   /   Live every 5 min   /   Final +15 min   /   Recheck +24 h</FONT><BR/> >]
+  node [shape=plain, fontname="Arial", fontsize=14, fontcolor="#EFF5FC"]
+  edge [color="#87A6CC", penwidth=1.6, arrowsize=0.75, fontname="Arial", fontsize=12, fontcolor="#D8E5F7"]
+  matches [group="L", label=<
+    <TABLE BORDER="1" COLOR="#79BFFE" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" BGCOLOR="#121F33">
+      <TR><TD WIDTH="304" ALIGN="LEFT" BGCOLOR="#193655"><FONT COLOR="#79BFFE" POINT-SIZE="17"><B>matches_current</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#79BFFE" POINT-SIZE="12"><B>HKJC   /   EXISTING</B></FONT><BR ALIGN="LEFT"/>_id = HKJC match ID<BR ALIGN="LEFT"/>Teams, tournament, kickoff<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>]
+  odds [group="R", label=<
+    <TABLE BORDER="1" COLOR="#79BFFE" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" BGCOLOR="#121F33">
+      <TR><TD WIDTH="304" ALIGN="LEFT" BGCOLOR="#193655"><FONT COLOR="#79BFFE" POINT-SIZE="17"><B>odds_history</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#79BFFE" POINT-SIZE="12"><B>HKJC   /   EXISTING</B></FONT><BR ALIGN="LEFT"/>matchId, fetchedAt, oddsType<BR ALIGN="LEFT"/>Price lines and in-play flag<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>]
+  links [group="L", label=<
+    <TABLE BORDER="1" COLOR="#5BE1CC" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" BGCOLOR="#121F33">
+      <TR><TD WIDTH="304" ALIGN="LEFT" BGCOLOR="#10413F"><FONT COLOR="#5BE1CC" POINT-SIZE="17"><B>football_links</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#5BE1CC" POINT-SIZE="12"><B>IDENTITY   /   REVISION</B></FONT><BR ALIGN="LEFT"/>fixtureId, hkjcMatchId, revision<BR ALIGN="LEFT"/>Decision, evidence, valid interval<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>]
+  fixtures [group="R", label=<
+    <TABLE BORDER="1" COLOR="#5BE1CC" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" BGCOLOR="#121F33">
+      <TR><TD WIDTH="304" ALIGN="LEFT" BGCOLOR="#10413F"><FONT COLOR="#5BE1CC" POINT-SIZE="17"><B>football_fixtures</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#5BE1CC" POINT-SIZE="12"><B>IDENTITY   /   ONE PER SOURCE GAME</B></FONT><BR ALIGN="LEFT"/>_id, provider, providerFixtureId<BR ALIGN="LEFT"/>Teams, league, kickoff (UTC)<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>]
+  rules [group="L", label=<
+    <TABLE BORDER="1" COLOR="#F9C77C" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" BGCOLOR="#121F33">
+      <TR><TD WIDTH="304" ALIGN="LEFT" BGCOLOR="#443229"><FONT COLOR="#F9C77C" POINT-SIZE="17"><B>football_rules</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#F9C77C" POINT-SIZE="12"><B>CONTROL   /   OPT-IN</B></FONT><BR ALIGN="LEFT"/>Capture mode, scope, rule revision<BR ALIGN="LEFT"/>Live 5 min / final / 24 h recheck<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>]
+  captures [group="R", label=<
+    <TABLE BORDER="1" COLOR="#F9C77C" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" BGCOLOR="#121F33">
+      <TR><TD WIDTH="304" ALIGN="LEFT" BGCOLOR="#443229"><FONT COLOR="#F9C77C" POINT-SIZE="17"><B>football_captures</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#F9C77C" POINT-SIZE="12"><B>SOURCE   /   ONE FIXTURE PER POLL</B></FONT><BR ALIGN="LEFT"/>fixtureId, receivedAt, sourceSchema<BR ALIGN="LEFT"/>Raw data, phase, check outcome<BR ALIGN="LEFT"/></TD></TR>
+    </TABLE>>]
+  snapshots [label=<
+    <TABLE BORDER="1" COLOR="#5BE1CC" CELLBORDER="0" CELLSPACING="0" CELLPADDING="11" BGCOLOR="#121F33">
+      <TR><TD COLSPAN="2" BGCOLOR="#10413F"><FONT COLOR="#5BE1CC" POINT-SIZE="19"><B>football_snapshots</B></FONT><BR/>Live sample or final revision   |   factsHash, supersedesId, availableAt<BR/>captureId + schemaVersion + mapperVersion</TD></TR>
+      <TR><TD WIDTH="340" ALIGN="LEFT" BALIGN="LEFT"><FONT COLOR="#5BE1CC"><B>01   CORE   /   TYPED</B></FONT><BR/>Home + away, full and half stats<BR/>Goals, corners, shots, xG, attacks<BR/>Cards, substitutions, event minutes<BR/>Lineups and formation if supplied</TD>
+        <TD WIDTH="340" ALIGN="LEFT" BALIGN="LEFT" BGCOLOR="#28223F"><FONT COLOR="#C5ACFF"><B>02   EXTENSIONS   /   JSON</B></FONT><BR/>Namespaced provider extras<BR/>Unknown event fields, new metrics<BR/>Bounded, optional, not indexed<BR/>Promote after validation</TD></TR>
+    </TABLE>>]
+  {rank=same; matches; odds}
+  {rank=same; links; fixtures}
+  {rank=same; rules; captures}
+  matches -> odds [label="1 : N"]
+  matches -> links [label="  0..1 HKJC match per link", style=dashed]
+  odds -> fixtures [style=invis]
+  links -> fixtures [dir=back, label="1 : N"]
+  links -> rules [style=invis]
+  fixtures -> captures [label="  1 : N"]
+  rules -> captures [label="M : N", style=dashed]
+  rules -> snapshots [style=invis]
+  captures -> snapshots [label="  1 : 0..N   /   new snapshots",color="#5BE1CC"]
+  note [label=<<FONT POINT-SIZE="13" COLOR="#B7C6DB">Dashed = optional.   Unchanged final checks reuse the prior snapshot.</FONT>>]
+  snapshots -> note [style=invis,minlen=1]
+}
