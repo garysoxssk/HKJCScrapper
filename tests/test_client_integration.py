@@ -1,6 +1,6 @@
 """Integration tests for client.py - actually calls HKJC API.
 
-These tests are marked with @pytest.mark.integration and skipped by default.
+Live tests are marked with @pytest.mark.integration and skipped by default.
 
 Run with: pytest -m integration
 Or skip with: pytest -m "not integration"
@@ -13,6 +13,15 @@ from hkjc_scrapper.config import Settings
 from hkjc_scrapper.parser import parse_matches_response
 
 
+def test_discovery_selects_markets_without_requesting_pool_data(mocker):
+    client = HKJCGraphQLClient(Settings(_env_file=None))
+    post = mocker.patch.object(client, "_post_graphql")
+    client.send_basic_match_list_request()
+    variables = post.call_args.args[0]["variables"]
+    assert {"HAD", "CHL"} <= set(variables["fbOddsTypesM"])
+    assert variables["fbOddsTypes"] == []
+
+
 @pytest.mark.integration
 def test_fetch_basic_match_list():
     """Test fetching basic match list from live API."""
@@ -23,6 +32,14 @@ def test_fetch_basic_match_list():
     assert "data" in response
     assert "matches" in response["data"]
     assert isinstance(response["data"]["matches"], list)
+
+    # An empty result is legitimate only if the detailed feed is quiet too.
+    matches = parse_matches_response(response)
+    if not matches:
+        assert not parse_matches_response(client.send_detailed_match_list_request(["HAD"])), (
+            "Discovery returned no matches while HAD markets are live"
+        )
+    assert all(not match.foPools for match in matches)
 
     print(f"\nFetched {len(response['data']['matches'])} matches (basic)")
 

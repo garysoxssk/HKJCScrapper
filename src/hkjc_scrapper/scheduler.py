@@ -25,6 +25,7 @@ from pydantic import ValidationError
 
 from hkjc_scrapper.client import HKJCGraphQLClient
 from hkjc_scrapper.config import Settings
+from hkjc_scrapper.discovery_health import record_discovery
 from hkjc_scrapper.db import MongoDBClient
 from hkjc_scrapper.models import Match, Observation, WatchRule
 from hkjc_scrapper.parser import (
@@ -466,6 +467,10 @@ class MatchScheduler:
 
             # 3. Load enabled watch rules
             rules = self.db.get_active_watch_rules()
+            record_discovery(
+                self.db.db, self.tg, now_cleanup, self.settings.DISCOVERY_INTERVAL_SECONDS,
+                len(rules), not raw["data"]["matches"] and not raw.get("errors"),
+            )
             if not rules:
                 logger.info("[Discovery] No active watch rules, skipping")
                 return

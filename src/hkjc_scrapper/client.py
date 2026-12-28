@@ -8,6 +8,7 @@ from typing import Optional
 import requests
 
 from hkjc_scrapper.config import Settings
+from hkjc_scrapper.reference_data import ODDS_TYPES_DATA
 
 logger = logging.getLogger(__name__)
 
@@ -261,7 +262,8 @@ class HKJCGraphQLClient:
         # Use whitelisted query with all parameters (set unused to null)
         variables = {
             "fbOddsTypes": [],  # Required - pass empty to fetch no odds
-            "fbOddsTypesM": [],  # Required - pass empty for basic query
+            # HKJC filters fixtures by market; an empty filter returns no matches.
+            "fbOddsTypesM": [market.code for market in ODDS_TYPES_DATA],
             "inplayOnly": False,
             "featuredMatchesOnly": False,
             "startDate": None,
