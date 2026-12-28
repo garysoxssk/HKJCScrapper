@@ -4,7 +4,7 @@ digraph Football {
          fontname="Arial", fontcolor="#EDF5FF", labelloc=t, splines=polyline,
          label=<<FONT POINT-SIZE="13" COLOR="#67DECE"><B>HKJC  /  MODULE II     +     MONGODB     /     PROPOSED</B></FONT><BR/>
                 <FONT POINT-SIZE="28"><B>Football data &amp; odds</B></FONT><BR/>
-                <FONT POINT-SIZE="14" COLOR="#B7C6DB">Pro: 2 min live   /   First final +15 min   /   Recheck +24 h   /   Editable timing</FONT><BR/> >]
+                <FONT POINT-SIZE="14" COLOR="#B7C6DB">Pro: 2 min live   /   Confirmed FT +60 min   /   Recheck +24 h   /   Editable timing</FONT><BR/> >]
   node [shape=plain, fontname="Arial", fontsize=14, fontcolor="#EFF5FC"]
   edge [color="#87A6CC", penwidth=1.6, arrowsize=0.75, fontname="Arial", fontsize=12, fontcolor="#D8E5F7"]
   matches [group="L", label=<
@@ -51,7 +51,7 @@ digraph Football {
   runtime [group="R", label=<
     <TABLE BORDER="1" COLOR="#F9C77C" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" BGCOLOR="#121F33">
       <TR><TD WIDTH="304" ALIGN="LEFT" BGCOLOR="#443229"><FONT COLOR="#F9C77C" POINT-SIZE="17"><B>football_runtime</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT"><FONT COLOR="#F9C77C" POINT-SIZE="12"><B>COORDINATOR   /   SHARED</B></FONT><BR ALIGN="LEFT"/>Slots, deadlines, request leases<BR ALIGN="LEFT"/>Policy revision, quota, checkpoints<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT COLOR="#F9C77C" POINT-SIZE="12"><B>COORDINATOR   /   SHARED</B></FONT><BR ALIGN="LEFT"/>Slots, deadlines, request leases<BR ALIGN="LEFT"/>Plan, quota, alerts, checkpoints<BR ALIGN="LEFT"/></TD></TR>
     </TABLE>>]
   {rank=same; matches; odds}
   {rank=same; tournaments; runtime}

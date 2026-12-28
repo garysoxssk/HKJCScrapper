@@ -1,6 +1,6 @@
 # 5DF — 5DollarFootballAPI user manual for HKJC research
 
-Reviewed 2026-12-28 · Native REST v1 · [Module II and III roadmap](project_modules_high_level.md)
+[Module II tracker](5df_tracker.md) · Reviewed 2026-12-28 · Native REST v1 · [Module II and III roadmap](project_modules_high_level.md)
 
 **Use 5DF for match context; keep Module I for HKJC prices.** Start with `include=events,stats` on a fixture list. It returns both teams in one request. No odds subscription is needed for that query within your plan's competitions. Use individual endpoints to investigate gaps. [1][2][11]
 
@@ -137,7 +137,7 @@ Quota is shared across keys. No separate daily/monthly pool on standard plans. M
 
 ## Project policy and dated access check
 
-Our [collection plan](5df_implementation_plan.md) uses one final per historical game, not one request per game. Batch by league with `include=events,stats`; one expanded page can cover 50 matches. For every odds-covered game, use [configurable sampling](5df_controls.md) (Pro starting interval: two minutes, independent of HKJC) plus a final by default at FT + 15 minutes. Use spare quota to recheck from FT + 24 hours and append a [new final revision](5df_database.md) only for a meaningful change. These are project choices, not 5DF delivery guarantees. Route all callers through the [shared account coordinator](5df_request_coordinator.md); backfill also uses spare quota only.
+Our [collection plan](5df_implementation_plan.md) uses one final per historical game, not one request per game. Batch by league with `include=events,stats`; one expanded page can cover 50 matches. For every odds-covered game, use [configurable sampling](5df_controls.md) (Pro starting interval: two minutes, independent of HKJC) plus a final by default at FT + 60 minutes. Use spare quota to recheck from FT + 24 hours and append a [new final revision](5df_database.md) only for a meaningful change. These are project choices, not 5DF delivery guarantees. Route all callers through the [shared account coordinator](5df_request_coordinator.md); backfill also uses spare quota only.
 
 **EPL check on 2026-12-28 (Free):** `season=26/27&status=finished&order=asc` on `/leagues/4160026622/fixtures` returned 120 distinct finished fixtures over two unexpanded pages, starting 10 October. Explicit August and September month windows returned 403. The [provider's EPL coverage report](https://5dollarfootballapi.com/docs/data-quality/4160026622.json) then listed 169 finished games starting 22 August, a gap of 49. These are dated counts, not a permanent cutoff. A successful season query alone does not establish full coverage.
 

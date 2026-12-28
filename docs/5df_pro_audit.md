@@ -1,6 +1,6 @@
 # 5DF Pro access and season audit · 29 December 2026 HKT
 
-**Read-only test with the existing local credential. No import, schedule, deployment or subscription changes.** [API guide](5df_api_guide.md) · [Controls](5df_controls.md) · [Tournament audit](5df_tournament_mapping.md)
+[Module II tracker](5df_tracker.md) · **Read-only test with the existing local credential. No import, schedule, deployment or subscription changes.** [API guide](5df_api_guide.md) · [Controls](5df_controls.md) · [Tournament audit](5df_tournament_mapping.md)
 
 ## Actual account result
 

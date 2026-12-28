@@ -1,6 +1,6 @@
 # HKJC → 5DF tournament audit · 28 December 2026 HKT
 
-[Full CSV: one row per HKJC ID](5df_tournament_mapping.csv) · [Coordinator](5df_request_coordinator.md) · [Versioned links](5df_database.md)
+[Module II tracker](5df_tracker.md) · [Full CSV: one row per HKJC ID](5df_tournament_mapping.csv) · [Coordinator](5df_request_coordinator.md) · [Versioned links](5df_database.md)
 
 **29 December update:** This is the original Free baseline. The [Pro account audit](5df_pro_audit.md) subsequently confirmed entitlement to all four priority competitions and UCL qualifying. Nine of the twelve discovered league candidates were listed. Access is not a new cross-provider fixture verification. The CSV retains its original plan hints.
 

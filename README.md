@@ -1,6 +1,6 @@
 # HKJCScrapper
 
-A comprehensive Python system for football betting analytics: crawl HKJC odds and live match events, analyze patterns with machine learning, and optionally automate bet placement.
+Python service for collecting HKJC football odds in MongoDB. Match statistics, analytics and automated betting are roadmap items, not deployed features.
 
 ## Overview
 
@@ -12,7 +12,7 @@ Fetches football match odds from Hong Kong Jockey Club's GraphQL API using a **r
 **Status**: Phase 8 complete (scheduler + entry point). Milestone 2 reached -- full rule-based pipeline running end-to-end.
 
 ### Module II — 5DF football collection [DESIGN APPROVED · NOT IMPLEMENTED]
-The [collection plan](docs/5df_implementation_plan.md) uses 5DollarFootballAPI (5DF) for historical finals and configurable live samples (Pro starting interval: two minutes) for every odds-covered match. By default capture the final at FT + 15 minutes, recheck from FT + 24 hours using spare quota and retain changes as revisions. See the [API guide](docs/5df_api_guide.md), [MongoDB design](docs/5df_database.md) and [diagram](docs/5df_database.jpg). The [request coordinator](docs/5df_request_coordinator.md) batches by approved league and shares quota across workers. See the [HKJC → 5DF ID audit](docs/5df_tournament_mapping.md). See the [Pro season audit](docs/5df_pro_audit.md) and [planned CLI and Telegram controls](docs/5df_controls.md).
+**[Module II tracker: 5DF match data](docs/5df_tracker.md)** — design and provider audit only. The [plan](docs/5df_implementation_plan.md) pairs monitored HKJC odds with independent football observations (Pro pilot: two minutes), a first final 60 minutes after confirmed completion and a spare-quota check from FT + 24 hours. The [test plan](docs/5df_integration_testing.md) requires isolated Docker, MongoDB transactions and Telegram Desktop acceptance before production.
 
 ### Module III - Machine Learning & Data Analytics [NOT STARTED]
 Analyzes historical odds and match events to find profitable patterns, builds predictive models, and backtests strategies. Produces actionable signals like "bet CHL High when X condition is met at odds > Y".
@@ -103,7 +103,9 @@ docker compose down
 
 ### Docker with Local MongoDB
 
-For local development with a bundled MongoDB container:
+**Before starting:** local MongoDB does not isolate Telegram. Check the effective bot, group and database before startup notifications. Direct local launches can inherit shared `.env` values, including production credentials. Never use a production chat for testing. See [test bot isolation](docs/5df_integration_testing.md#test-bot-and-docker-isolation).
+
+For existing HKJC development only, after isolation checks. The bundled standalone database is not the planned 5DF transaction sandbox:
 
 ```bash
 docker compose -f docker-compose.local.yml up -d
@@ -118,7 +120,7 @@ docker compose -f docker-compose.local.yml down
 | `local` | `.env.local` | Local `mongodb://localhost:27017` | `docker-compose.local.yml` |
 | `prod` | `.env.prod` | Atlas `mongodb+srv://...` | `docker-compose.yml` |
 
-Switch profiles via `APP_ENV` environment variable:
+Select a profile via `APP_ENV`. For a direct Python launch, shared `.env` is read after the profile and can override it. Explicit process settings take precedence. Verify resolved destinations before running:
 
 ```bash
 # Local (default)
@@ -140,8 +142,8 @@ cd HKJCScrapper
 uv sync
 
 # Copy environment template
-cp .env .env
-# Edit .env with your MongoDB URI and other settings
+cp -n .env.example .env.local
+# Review .env.local and shared .env; keep Telegram disabled until isolated
 
 # Requires a running MongoDB instance (local or remote)
 # Run the bot (service mode)
