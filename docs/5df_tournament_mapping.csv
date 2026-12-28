@@ -1,0 +1,179 @@
+hkjc_code,hkjc_id,hkjc_name_en,hkjc_name_zh,discovered_fixtures,evidence,candidate_5df_ids,candidate_names,access_hint,finished_365d,with_events_365d,with_live_stats_365d,review_note
+AC2,50075119,Asian Champions League 2,亞冠2,0,catalog,645518147,AFC Champions League Two,ultra,124,124,124,
+ACL,50075755,Asian Champions League Elite,亞冠精英盃,0,catalog,258357995,AFC Champions League Elite,pro,139,139,139,
+ACLW,50073760,Women Asian Champions League,女子亞冠盃,0,catalog,2847930934,AFC Champions League Women,ultra,36,36,36,
+AD1,50077785,A-League Men,澳洲職業聯賽,3,catalog,813011793,Australia A-League,pro,156,156,156,
+AD1W,50078340,A-League Women,女子澳洲職業聯賽,1,catalog,2604633125,Australia A-League Women,ultra,118,118,118,
+AD2,50077786,Australian Championship,澳洲冠軍聯賽盃,0,catalog,460268426,Australia Championship,ultra,55,55,55,
+AFA,50066753,Australia Cup,澳洲盃,0,split,265250194; 1634263399,Australia Cup; Australia Cup Qualifying,ultra; ultra,31; 100,31; 100,31; 100,Resolve phase before use
+ANQ,50065698,Africa Cup of Nations Qualifiers,非國盃外圍賽,0,catalog,2810922035,Africa Cup of Nations Qualification,pro,99,99,99,
+ANQ,50076033,Africa Cup of Nations Qualifiers,非國盃外圍賽,0,catalog,2810922035,Africa Cup of Nations Qualification,pro,99,99,99,
+APLW,50064772,Women Argentine Division 1,女子阿根廷甲組聯賽,0,catalog,181224491,Argentina Championship Women,ultra,237,237,237,
+ASQ,50049043,Asian Cup Qualifiers,亞洲盃外圍賽,0,catalog,1612789205,AFC Asian Cup Qualifiers,pro,11,11,11,
+ASQ,50069908,Asian Cup Qualifiers,亞洲盃外圍賽,0,catalog,1612789205,AFC Asian Cup Qualifiers,pro,11,11,11,
+AT1,50071739,Austrian Bundesliga,奧地利甲組聯賽,0,catalog,3942501079,Austria Bundesliga,pro,187,187,187,
+ATC,50071925,Austrian Cup,奧地利盃,0,catalog,723721511,Austria Cup,ultra,56,56,56,
+BD1,50045209,Brazilian Division 1,巴西甲組聯賽,0,catalog,3118717965,Brazil Serie A,pro,380,380,380,
+BD1,50060945,Brazilian Division 1,巴西甲組聯賽,0,catalog,3118717965,Brazil Serie A,pro,380,380,380,
+BD1W,50046350,Women Brazilian Division 1,女子巴西甲組聯賽,0,catalog,2173635391,Brazil Serie A1 Women,ultra,164,164,164,
+BD2,50069839,Brazilian Division 2,巴西乙組聯賽,0,catalog,522514093,Brazil Serie B,pro,384,384,384,
+BDC,50065165,Brazilian Cup,巴西盃,0,catalog,2813670450,Copa do Brasil,ultra,154,154,154,
+BDC,50083043,Brazilian Cup,巴西盃,0,catalog,2813670450,Copa do Brasil,ultra,154,154,154,
+BFC,50078408,Belgian Cup,比利時盃,0,catalog,3540122518,Belgium Cup,ultra,36,36,36,
+BFL,50050161,Belgian Division 1,比利時甲組聯賽,0,split,3960966399; 531696062,Belgium First Division A; Belgium First Division A Play-Offs,pro; ultra,296; 6,296; 6,296; 6,Resolve phase before use
+BFL,50072736,Belgian Division 1,比利時甲組聯賽,0,split,3960966399; 531696062,Belgium First Division A; Belgium First Division A Play-Offs,pro; ultra,296; 6,296; 6,296; 6,Resolve phase before use
+BPC,50082969,Brazilian Paulista League,巴西聖保羅聯賽,0,catalog,3205453074,Brazil Campeonato Paulista,ultra,72,72,72,
+BPCW,50068520,Women Brazilian Paulista League,女子巴西聖保羅聯賽,0,catalog,874673942,Brazil Paulista Women,ultra,36,36,36,
+CD1,50042548,Chilean Division 1,智利甲組聯賽,0,catalog,1126893247,Chile Liga de Primera,pro,240,240,240,
+CD1,50060946,Chilean Division 1,智利甲組聯賽,0,catalog,1126893247,Chile Liga de Primera,pro,240,240,240,
+CD1,50082547,Chilean Division 1,智利甲組聯賽,0,catalog,1126893247,Chile Liga de Primera,pro,240,240,240,
+CHC,50061296,Chilean Cup,智利盃,0,catalog,504204263,Chile Cup,ultra,122,122,122,
+CLB,50030464,Club Matches,球會賽,0,review,1330172603; 2452062237,World Club Friendlies; Europe Friendlies,ultra; pro,186; 2572,186; 2571,186; 2572,Club friendlies; examples only
+CLB,50049466,Club Matches,球會賽,0,review,1330172603; 2452062237,World Club Friendlies; Europe Friendlies,ultra; pro,186; 2572,186; 2571,186; 2572,Club friendlies; examples only
+CLB,50070582,Club Matches,球會賽,0,review,1330172603; 2452062237,World Club Friendlies; Europe Friendlies,ultra; pro,186; 2572,186; 2571,186; 2572,Club friendlies; examples only
+CNL,50076611,CONCACAF Nations League,中北美國家聯賽,0,split,426261457; 719405155,CONCACAF Nations League; CONCACAF Nations League Qualifying,pro; pro,102; 0,102; 0,102; 0,Resolve phase before use
+CUP,50030466,Cup Competition,盃賽,0,unresolved,,,,,,,Generic cup; competition required
+CUP,50050517,Cup Competition,盃賽,0,unresolved,,,,,,,Generic cup; competition required
+DAC,50079045,Dutch Cup,荷蘭盃,0,catalog,1180430599,Dutch Cup,ultra,87,87,87,
+DACW,50044559,Women Dutch Cup,女子荷蘭盃,0,catalog,2074865118,Netherlands Cup Women,ultra,12,12,12,
+DACW,50058892,Women Dutch Cup,女子荷蘭盃,0,catalog,2074865118,Netherlands Cup Women,ultra,12,12,12,
+DACW,50082386,Women Dutch Cup,女子荷蘭盃,0,catalog,2074865118,Netherlands Cup Women,ultra,12,12,12,
+DF2,50072683,Dutch Division 2,荷蘭乙組聯賽,0,catalog,3076036023,Netherlands Eerste Divisie,pro,378,378,378,
+DFL,50072702,Dutch Division 1,荷蘭甲組聯賽,0,catalog,137325260,Netherlands Eredivisie,pro,306,306,306,
+DFLW,50036008,Women Dutch Division 1,女子荷蘭甲組聯賽,0,catalog,2879907255,Netherlands Eredivisie Women,ultra,135,135,135,
+DFLW,50052904,Women Dutch Division 1,女子荷蘭甲組聯賽,0,catalog,2879907255,Netherlands Eredivisie Women,ultra,135,135,135,
+DFLW,50073343,Women Dutch Division 1,女子荷蘭甲組聯賽,0,catalog,2879907255,Netherlands Eredivisie Women,ultra,135,135,135,
+DK1,50071735,Danish Superliga,丹麥超級聯賽,0,catalog,357008264,Denmark Superligaen,pro,187,187,187,
+DKC,50075565,Danish Cup,丹麥盃,0,catalog,686557132,Denmark Cup,ultra,56,56,56,
+DSCW,50052113,Women Dutch Super Cup,女子荷蘭超級盃,0,catalog,2348300454,Netherlands Super Cup Women,ultra,1,1,1,
+DSCW,50072151,Women Dutch Super Cup,女子荷蘭超級盃,0,catalog,2348300454,Netherlands Super Cup Women,ultra,1,1,1,
+EAC,50049488,East Asian Championship,東亞錦標賽,0,no-recent-finals,2527230244,East Asian Championship,ultra,0,0,0,
+EAW,50049490,Women East Asian Championship,女子東亞錦標賽,0,no-recent-finals,4037491965,East Asian Championship Women,ultra,0,0,0,
+ED1,50073224,English Championship,英格蘭冠軍聯賽,12,catalog,1161691669,England Championship,pro,559,559,559,
+ED2,50073225,English League 1,英格蘭甲組聯賽,12,catalog,3374240921,England League 1,ultra,546,546,546,
+ED3,50073226,English League 2,英格蘭乙組聯賽,0,catalog,1811185908,England League 2,ultra,543,543,543,
+EFA,50080028,FA Cup,英格蘭足總盃,0,split,4270478511; 1803830772,England FA Cup; England FA Cup Qualification,ultra; ultra,122; 141,122; 141,122; 141,Resolve phase before use
+ELC,50072185,English League Cup,英格蘭聯賽盃,0,catalog,1992465581,England EFL Cup,ultra,93,93,93,
+ELCW,50053763,Women English League Cup,女子英格蘭聯賽盃,0,catalog,3942242303,England League Cup Women,ultra,71,71,71,
+ELCW,50076502,Women English League Cup,女子英格蘭聯賽盃,0,catalog,3942242303,England League Cup Women,ultra,71,71,71,
+ELT,50073757,English League Trophy,英格蘭聯賽錦標,0,catalog,3715787885,England EFL Trophy,ultra,126,126,126,
+ENL,50076219,Euro Nations League,歐洲國家聯賽,0,split,80636319; 2272692175; 997232971; 2095840468; 2020098592,UEFA Nations League A; UEFA Nations League B; UEFA Nations League C; UEFA Nations League D; UEFA Nations League,pro; pro; pro; pro; pro,48; 48; 48; 12; 4,48; 48; 48; 12; 4,48; 48; 48; 12; 4,Resolve phase before use
+EPL,50071337,English Premier League,英格蘭超級聯賽,10,fixture-verified,4160026622,England Premier League,free,372,372,372,
+EPLW,50034767,Women English Super League,女子英格蘭超級聯賽,0,catalog,289821894,England Super League Women,ultra,157,157,157,
+EPLW,50052906,Women English Super League,女子英格蘭超級聯賽,0,catalog,289821894,England Super League Women,ultra,157,157,157,
+EPLW,50069593,Women English Super League,女子英格蘭超級聯賽,0,catalog,289821894,England Super League Women,ultra,157,157,157,
+EPLW,50075060,Women English Super League,女子英格蘭超級聯賽,0,catalog,289821894,England Super League Women,ultra,157,157,157,
+EYP,50081129,Egyptian Premier League,埃及超級聯賽,8,catalog,3723688071,Egypt Division 1,pro,305,305,305,
+FF2,50032628,French Division 2,法國乙組聯賽,0,catalog,3019278554,France Ligue 2,pro,288,288,288,
+FF2,50072775,French Division 2,法國乙組聯賽,0,catalog,3019278554,France Ligue 2,pro,288,288,288,
+FFA,50080560,French FA Cup,法國足總盃,0,catalog,2003453852,France Cup,ultra,96,96,96,
+FFL,50072542,French Division 1,法國甲組聯賽,0,catalog,3614399544,France Ligue 1,free,284,284,284,
+FFLW,50036007,Women French Division 1,女子法國甲組聯賽,0,catalog,4220211195,France Division 1 Women,ultra,122,122,122,
+FFLW,50075062,Women French Division 1,女子法國甲組聯賽,0,catalog,4220211195,France Division 1 Women,ultra,122,122,122,
+FVL,50045730,Finnish Division 1,芬蘭超級聯賽,0,catalog,2455284446,Finland Veikkausliiga,pro,177,177,177,
+FVL,50066265,Finnish Division 1,芬蘭超級聯賽,0,catalog,2455284446,Finland Veikkausliiga,pro,177,177,177,
+GD2,50031764,German Division 2,德國乙組聯賽,0,catalog,2408766419,Germany Bundesliga II,pro,297,297,297,
+GD2,50072721,German Division 2,德國乙組聯賽,0,catalog,2408766419,Germany Bundesliga II,pro,297,297,297,
+GSC,50073517,German Cup,德國盃,0,catalog,367052296,Germany DFB Pokal,ultra,63,63,63,
+GSCW,50079549,Women German Cup,女子德國盃,0,catalog,1420865752,Germany DFB Pokal Women,ultra,17,17,17,
+GSL,50072572,German Division 1,德國甲組聯賽,0,catalog,686337048,Germany Bundesliga I,free,297,297,297,
+GSLW,50034442,Women German Division 1,女子德國甲組聯賽,0,catalog,4002329077,Germany Bundesliga Women,ultra,174,174,174,
+GSLW,50052903,Women German Division 1,女子德國甲組聯賽,0,catalog,4002329077,Germany Bundesliga Women,ultra,174,174,174,
+GSLW,50073859,Women German Division 1,女子德國甲組聯賽,0,catalog,4002329077,Germany Bundesliga Women,ultra,174,174,174,
+IFC,50073389,Italian Cup,意大利盃,0,catalog,3059168045,Coppa Italia,ultra,44,44,44,
+IFCW,50082685,Women Italian Cup,女子意大利盃,0,catalog,2691159548,Coppa Italia Women,ultra,21,21,21,
+INT,50030465,International Matches,國際賽,0,review,1967686768; 1614730220; 4114123187; 2452062237,International Match; International Friendly; Friendlies; Europe Friendlies,pro; pro; pro; pro,332; 16; 3; 2572,330; 16; 3; 2571,332; 16; 3; 2572,International friendlies; examples only
+INT,50049443,International Matches,國際賽,0,review,1967686768; 1614730220; 4114123187; 2452062237,International Match; International Friendly; Friendlies; Europe Friendlies,pro; pro; pro; pro,332; 16; 3; 2572,330; 16; 3; 2571,332; 16; 3; 2572,International friendlies; examples only
+INT,50071381,International Matches,國際賽,0,review,1967686768; 1614730220; 4114123187; 2452062237,International Match; International Friendly; Friendlies; Europe Friendlies,pro; pro; pro; pro,332; 16; 3; 2572,330; 16; 3; 2571,332; 16; 3; 2572,International friendlies; examples only
+ISA,50072541,Italian Division 1,意大利甲組聯賽,0,catalog,3405541143,Italy Serie A,free,381,381,381,
+ISAW,50034443,Women Italian Division 1,女子意大利甲組聯賽,0,catalog,2054117208,Italy Serie A Women,ultra,134,134,134,
+ISAW,50054504,Women Italian Division 1,女子意大利甲組聯賽,0,catalog,2054117208,Italy Serie A Women,ultra,134,134,134,
+ISAW,50076758,Women Italian Division 1,女子意大利甲組聯賽,0,catalog,2054117208,Italy Serie A Women,ultra,134,134,134,
+ISC,50082719,Italian Super Cup,意大利超級盃,0,catalog,1942479514,Italy Super Cup,ultra,1,1,1,
+JD1,50072146,Japanese Division 1,日本職業聯賽,0,catalog,3836571083,Japan J-League,pro,379,379,379,
+JD1W,50034444,Women Japanese Division 1,女子日本職業聯賽,0,catalog,3189334773,Japan Women Empowerment League,ultra,113,113,113,
+JD1W,50051055,Women Japanese Division 1,女子日本職業聯賽,0,catalog,3189334773,Japan Women Empowerment League,ultra,113,113,113,
+JD1W,50073863,Women Japanese Division 1,女子日本職業聯賽,0,catalog,3189334773,Japan Women Empowerment League,ultra,113,113,113,
+JD2,50042477,Japanese Division 2,日本乙組聯賽,0,catalog,3492701972,Japan J2-League,pro,219,219,219,Do not conflate with J2/J3 Centennial 3594495926
+JD2,50072297,Japanese Division 2,日本乙組聯賽,0,catalog,3492701972,Japan J2-League,pro,219,219,219,Do not conflate with J2/J3 Centennial 3594495926
+JEC,50073507,Emperor's Cup,日本天皇盃,0,catalog,505727925,Japan FA Cup,ultra,65,65,65,
+JECW,50082008,Empress's Cup,日本皇后盃,0,catalog,2020691062,Japan Cup Women,ultra,27,27,27,
+JLC,50074377,Japanese League Cup,日本聯賽盃,0,catalog,3880488975,Japan J-League Cup,ultra,60,60,60,
+JLCW,50075714,Women Japanese League Cup,女子日本聯賽盃,0,catalog,127350152,Japan League Cup Women,ultra,57,57,57,
+JV1,50061893,J1 100Y Vision League,日職百年構想聯賽,0,review,3836571083,Japan J-League,pro,379,379,379,Special edition; regular J1 is not proven equivalent
+KD1,50042478,Korean Division 1,南韓職業聯賽,0,catalog,2270596712,South Korea K League 1,pro,228,228,228,
+KD1,50063585,Korean Division 1,南韓職業聯賽,0,catalog,2270596712,South Korea K League 1,pro,228,228,228,
+KD2,50063709,Korean Division 2,南韓乙組聯賽,0,catalog,3876892362,South Korea K League 2,pro,275,275,275,
+KFA,50071352,Korean FA Cup,南韓足總盃,0,catalog,3360583775,South Korea Cup,ultra,47,47,47,
+LBC,50066382,Copa Libertadores,南美自由盃,0,split,3899038422; 2455214366,Copa Libertadores; Copa Libertadores Qualification,pro; pro,124; 30,124; 30,124; 30,Resolve phase before use
+LBC,50072955,Copa Libertadores,南美自由盃,0,split,3899038422; 2455214366,Copa Libertadores; Copa Libertadores Qualification,pro; pro,124; 30,124; 30,124; 30,Resolve phase before use
+MCCW,50049992,Women Mexican Champion Cup,女子墨西哥冠軍盃,0,catalog,3848089572,Mexico Champions of Champions Women,ultra,1,1,1,
+MD1,50069644,Mexican Division 1,墨西哥甲組聯賽,0,review,1591323032,Mexico Liga de Expansion,pro,255,255,255,Check tier against Liga MX
+MD1,50071767,Mexican Division 1,墨西哥甲組聯賽,0,review,1591323032,Mexico Liga de Expansion,pro,255,255,255,Check tier against Liga MX
+MLS,50062774,US Major League,美國職業聯賽,0,split,2221499861; 751043315,USA MLS; MLS Play-offs,pro; pro,538; 0,538; 0,538; 0,Resolve phase before use
+MXL,50071090,Mexican Premier,墨西哥超級聯賽,0,catalog,2540173422,Mexico Liga MX,pro,333,333,333,
+MXLW,50049677,Women Mexican Premier,女子墨西哥超級聯賽,0,catalog,407518865,Mexico Liga MX Femenil,ultra,306,306,306,
+MXLW,50072148,Women Mexican Premier,女子墨西哥超級聯賽,0,catalog,407518865,Mexico Liga MX Femenil,ultra,306,306,306,
+NTL,50045199,Norwegian Division 1,挪威超級聯賽,0,catalog,3962220103,Norway Eliteserien,pro,240,240,240,
+NTL,50064599,Norwegian Division 1,挪威超級聯賽,0,catalog,3962220103,Norway Eliteserien,pro,240,240,240,
+NTLW,50046423,Women Norwegian Division 1,女子挪威超級聯賽,0,catalog,2236109490,Norway Toppserien Women,ultra,132,132,132,
+NTLW,50065203,Women Norwegian Division 1,女子挪威超級聯賽,0,catalog,2236109490,Norway Toppserien Women,ultra,132,132,132,
+NTLW,50080730,Women Norwegian Division 1,女子挪威超級聯賽,0,catalog,2236109490,Norway Toppserien Women,ultra,132,132,132,
+NWC,50077563,Norwegian Cup,挪威盃,0,catalog,238871804,Norway Cup,ultra,80,80,80,
+PFC,50078330,Portuguese Cup,葡萄牙盃,0,catalog,765053036,Portugal Cup,ultra,108,108,108,
+PFL,50051157,Portuguese Premier,葡萄牙超級聯賽,0,catalog,650171110,Portugal Primeira Liga,pro,305,305,305,
+PFL,50072755,Portuguese Premier,葡萄牙超級聯賽,6,catalog,650171110,Portugal Primeira Liga,pro,305,305,305,
+PLC,50079115,Portuguese League Cup,葡萄牙聯賽盃,0,catalog,2336067491,Portugal League Cup,ultra,7,7,7,
+QAC,50083162,Qatar Amir Cup,卡塔爾王子盃,0,catalog,1486768788,Qatar Emir Cup,ultra,14,14,14,
+QSC,50076130,Qatar Stars Cup,卡塔爾星盃,2,catalog,3215605449,Qatar Stars Cup,ultra,52,52,52,
+QSL,50051180,Qatar Stars League,卡塔爾超級聯賽,0,catalog,2049158096,Qatar Stars League,pro,142,142,142,
+QSL,50068909,Qatar Stars League,卡塔爾超級聯賽,0,catalog,2049158096,Qatar Stars League,pro,142,142,142,
+QSL,50073750,Qatar Stars League,卡塔爾超級聯賽,0,catalog,2049158096,Qatar Stars League,pro,142,142,142,
+RFC,50072387,Russian Cup,俄羅斯盃,0,no-recent-finals,2254808749,Russia Cup,ultra,0,0,0,
+RFCW,50070783,Women Russian Cup,女子俄羅斯盃,0,no-recent-finals,476394374,Russia Cup Women,ultra,0,0,0,
+RPL,50050024,Russian Premier,俄羅斯超級聯賽,0,no-recent-finals,4293969916,Russia Premier League,ultra,0,0,0,
+RPL,50071760,Russian Premier,俄羅斯超級聯賽,0,no-recent-finals,4293969916,Russia Premier League,ultra,0,0,0,
+RPLW,50044721,Women Russian Premier,女子俄羅斯超級聯賽,0,no-recent-finals,2486554444,Russia Premier Women,ultra,0,0,0,
+RPLW,50064616,Women Russian Premier,女子俄羅斯超級聯賽,0,no-recent-finals,2486554444,Russia Premier Women,ultra,0,0,0,
+SAC,50066407,Copa Sudamericana,南美球會盃,0,catalog,42854782,Copa Sudamericana,pro,157,157,157,
+SAL,50045208,Swedish Division 1,瑞典超級聯賽,0,catalog,112989244,Sweden Allsvenskan,pro,240,240,240,
+SAL,50066251,Swedish Division 1,瑞典超級聯賽,0,catalog,112989244,Sweden Allsvenskan,pro,240,240,240,
+SALW,50047093,Women Swedish Division 1,女子瑞典超級聯賽,0,catalog,38470722,Sweden Damallsvenskan,ultra,180,180,180,
+SALW,50065711,Women Swedish Division 1,女子瑞典超級聯賽,0,catalog,38470722,Sweden Damallsvenskan,ultra,180,180,180,
+SAP,50081495,South African Premiership,南非超級聯賽,0,catalog,3356183732,South Africa Premier,pro,226,226,226,
+SDL,50033206,Saudi Pro League,沙特職業聯賽,0,catalog,1989521627,Saudi Arabia Pro League,pro,358,358,358,GET /leagues/1796782054 returned 301 to 1989521627; canonical 403 on Free
+SDL,50072976,Saudi Pro League,沙特職業聯賽,3,catalog,1989521627,Saudi Arabia Pro League,pro,358,358,358,GET /leagues/1796782054 returned 301 to 1989521627; canonical 403 on Free
+SF2,50032641,Spanish Division 2,西班牙乙組聯賽,0,catalog,3685896960,Spain Segunda,pro,468,468,468,
+SF2,50073227,Spanish Division 2,西班牙乙組聯賽,0,catalog,3685896960,Spain Segunda,pro,468,468,468,
+SFC,50079132,Spanish Cup,西班牙盃,0,catalog,1533388495,Spain Copa del Rey,ultra,122,122,122,
+SFCW,50039892,Women Spanish Cup,女子西班牙盃,0,catalog,916115565,Spain Copa De La Reina,ultra,38,38,38,
+SFCW,50081110,Women Spanish Cup,女子西班牙盃,0,catalog,916115565,Spain Copa De La Reina,ultra,38,38,38,
+SFL,50072540,Spanish Division 1,西班牙甲組聯賽,0,catalog,4212821298,Spain La Liga,free,381,381,381,
+SFLW,50035997,Women Spanish Division 1,女子西班牙甲組聯賽,0,catalog,4202623990,Spain Primera Women,ultra,239,239,239,
+SFLW,50052925,Women Spanish Division 1,女子西班牙甲組聯賽,0,catalog,4202623990,Spain Primera Women,ultra,239,239,239,
+SFLW,50074373,Women Spanish Division 1,女子西班牙甲組聯賽,0,catalog,4202623990,Spain Primera Women,ultra,239,239,239,
+SKC,50073293,Saudi King's Cup,沙特國王盃,0,review,3086687297,Saudi Arabia Cup,ultra,18,18,18,Generic Saudi cup; check competition
+SLCW,50065767,Women Scottish League Cup,女子蘇格蘭聯賽盃,0,catalog,521028854,Scotland SWPL Cup Women,ultra,34,34,34,
+SLCW,50071846,Women Scottish League Cup,女子蘇格蘭聯賽盃,0,catalog,521028854,Scotland SWPL Cup Women,ultra,34,34,34,
+SPL,50031774,Scottish Premier,蘇格蘭超級聯賽,0,catalog,231360575,Scotland Premiership,pro,235,235,235,
+SPL,50072147,Scottish Premier,蘇格蘭超級聯賽,6,catalog,231360575,Scotland Premiership,pro,235,235,235,
+SPLW,50035998,Women Scottish Premier,女子蘇格蘭超級聯賽,0,catalog,840158711,Scotland Premier League Women,ultra,127,127,127,
+SPLW,50052924,Women Scottish Premier,女子蘇格蘭超級聯賽,0,catalog,840158711,Scotland Premier League Women,ultra,127,127,127,
+SPLW,50073353,Women Scottish Premier,女子蘇格蘭超級聯賽,0,catalog,840158711,Scotland Premier League Women,ultra,127,127,127,
+SU1,50071722,Swiss Super League,瑞士超級聯賽,0,catalog,1810150156,Switzerland Super League,pro,223,223,223,
+SUC,50073484,Swiss Cup,瑞士盃,0,catalog,3117380178,Switzerland Cup,ultra,27,27,27,
+SWC,50074515,Swedish Cup,瑞典盃,0,catalog,1286751475,Sweden Cup,ultra,64,64,64,
+TL1,50059478,Thai League 1,泰國甲組聯賽,0,catalog,2947754633,Thailand Premier League,pro,233,233,233,
+TL1,50075052,Thai League 1,泰國甲組聯賽,2,catalog,2947754633,Thailand Premier League,pro,233,233,233,
+UCL,50070797,UE Champions,歐洲聯賽冠軍盃,0,split,2187079931; 1318331555,UEFA Champions League; UEFA Champions League Qualifying,pro; pro,189; 90,189; 90,189; 90,Resolve phase before use
+UCLW,50071538,Women UE Champions,女子歐洲聯賽冠軍盃,0,split,2056654954; 421069692,UEFA Women's Champions League; UEFA Women's Champions League Qualifying,ultra; ultra,75; 66,75; 66,75; 66,Resolve phase before use
+UD1,50061959,Uruguayan Division 1,烏拉圭甲組聯賽,0,split,2166640695; 3983423265; 3416987254,Uruguay Apertura; Uruguay Clausura; Uruguay Torneo Intermedio,pro; pro; pro,120; 120; 56,120; 120; 56,120; 120; 56,Resolve phase before use
+UDC,50074248,Uruguayan Cup,烏拉圭盃,0,catalog,2013579621,Uruguay Cup,ultra,64,64,64,
+UEC,50070798,UE Cup,歐霸盃,0,split,2629778952; 2515803737,UEFA Europa League; UEFA Europa League Qualifying,pro; pro,189; 79,189; 79,189; 79,Resolve phase before use
+UECW,50074019,Women Europa Cup,女子歐霸盃,0,split,1748420910; 62743878,UEFA Women's Europa Cup; UEFA Women's Europa Cup Qualifying,ultra; ultra,30; 50,30; 50,30; 50,Resolve phase before use
+UEF,50070799,UE Conference,歐洲協會聯賽,0,split,51996766; 2009834352,UEFA Conference League; UEFA Conference League Qualifying,pro; pro,153; 258,153; 258,153; 258,Resolve phase before use
+ULP,50076034,UAE League Cup,阿聯酋聯賽盃,0,catalog,1634151423,UAE League Cup,ultra,62,62,62,
+UPP,50076585,UAE President Cup,阿聯酋總統盃,0,review,2209461175,UAE FA Cup,ultra,2,2,2,President Cup vs FA Cup; verify competition
+UPR,50051587,UAE Pro League,阿聯酋職業聯賽,0,catalog,448448227,UAE Pro League,pro,198,198,198,GET /leagues/960090100 returned 301 to 448448227; canonical 403 on Free
+UPR,50073223,UAE Pro League,阿聯酋職業聯賽,6,catalog,448448227,UAE Pro League,pro,198,198,198,GET /leagues/960090100 returned 301 to 448448227; canonical 403 on Free
+WWCQ,50081517,Women World Championship Qualifiers,女子世盃外,0,review,1686960344,Womens World Cup Qual,ultra,189,189,189,Check confederation and qualifying round

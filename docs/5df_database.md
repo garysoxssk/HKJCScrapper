@@ -1,6 +1,6 @@
 # Football data in MongoDB — proposed schema v1
 
-**Design only.** No migration or live collector. See the [5DF manual](5df_api_guide.md), [existing HKJC schema](database.md) and [delivery plan](5df_implementation_plan.md).
+**Design only.** No migration or live collector. See the [5DF manual](5df_api_guide.md), [existing HKJC schema](database.md) and [delivery plan](5df_implementation_plan.md). [Coordinator flow](5df_request_coordinator.md) · [Tournament ID audit](5df_tournament_mapping.md). [Settings, CLI and Telegram](5df_controls.md).
 
 ![Graphviz diagram of the HKJC join, 5DF captures and two-level snapshots](5df_database.jpg)
 
@@ -17,17 +17,47 @@ Raw capture data supports replay; it is not a third analytics contract. Keep the
 
 ## Collections and keys
 
-Use regular MongoDB collections for the five collections below. Transient scheduling and quota state is separate from this data model; see the delivery plan. They need unique keys for replay, link integrity and rule revisions. Keep the existing `odds_history` time series. IDs from external systems are strings, including large numeric IDs. Internal IDs are ObjectIds. Times are BSON Dates in UTC unless explicitly marked as match minutes. All mutable control records carry `createdAt`, `updatedAt` and a document `schemaVersion`.
+Use six regular MongoDB data, mapping and policy collections plus `football_runtime` for coordination. Keep runtime records separate from research history. Keep the existing `odds_history` time series. IDs from external systems are strings, including large numeric IDs. Internal entity IDs are ObjectIds; runtime keys are deterministic strings. Times are BSON Dates in UTC unless explicitly marked as match minutes. All mutable control records carry `createdAt`, `updatedAt` and a document `schemaVersion`.
 
 | Collection | One record represents | Keys and access paths |
 |---|---|---|
 | `matches_current` (existing) | Latest HKJC fixture | `_id` = HKJC match ID, **not** the display `frontEndId` |
 | `odds_history` (existing) | One odds market at one fetch | `matchId`, `oddsType`, `fetchedAt`, `lines`, `inplay` |
+| `football_tournament_links` | One revision of an HKJC edition and stage to provider league route | Unique `(routeId, revision)`; one current approved route per resolved scope. Index `(provider, leagueId, season, phase)` for historical lookups. |
 | `football_fixtures` | One provider fixture, including unmatched games | Unique `(provider, providerFixtureId)`; index `(provider, leagueId, kickoffAt)`. Latest identities, status and kickoff for lookup only. |
 | `football_links` | One revision of a candidate, approval, rejection or unlink | Unique `(fixtureId, revision)`. Partial unique `fixtureId` when `current=true`; partial unique `(provider, hkjcMatchId)` only for current approved links. Index `(fixtureId, validFrom desc)`. |
 | `football_rules` | One version of a football collection policy | Unique `(ruleId, revision)`; partial unique `ruleId` and separate unique normalized `name` for current versions. Index `(current, enabled, provider)`. |
 | `football_captures` | One fixture response per acquisition, including unchanged checks | Unique `(provider, acquisitionId, itemKey)`; index `(fixtureId, receivedAt desc)` and `(state, receivedAt)`. Raw content never edited; processing status may advance. |
 | `football_snapshots` | One live sample or distinct final per projection version | Unique `(captureId, schemaVersion, mapperVersion)`; index `(fixtureId, schemaVersion, mapperVersion, availableAt desc)` and `(core.leagueId, core.kickoffAt)`. |
+| `football_runtime` | Namespaced settings revisions, control sessions, intents, slots, request pages, budgets and checkpoints | Unique `_id`; partial indexes for ready work and recoverable leases. See below. |
+
+### Tournament identity before fixture identity
+
+`tournaments_ref` is HKJC metadata, not a crosswalk. Keep `football_tournament_links` separate from `football_links`. Use the [dated CSV and evidence](5df_tournament_mapping.md) only to propose candidates. No implicit approvals or credential fields.
+
+- **Route scope:** `provider`, `hkjcTournamentId`, `hkjcCode`, `edition`, `gender`, `phase`, optional `division` and `competitionKey`. Normalize missing dimensions to explicit values. Resolve phase before lookup; unknown is never a wildcard. Store canonical `leagueId`, `season` or provider date bounds, retired `leagueAliases[]`, normalized names and country. One code can span editions and many stages; several HKJC IDs can target one league. Store separate rows for each approved partition. Reject overlapping default and specific routes.
+- **Versioning:** `routeId`, `revision`, `state` (candidate/approved/rejected/retired), `current`, `validFrom`, `validTo`, actor, reason, source, `checkedAt`, sample fixture pairs and evidence. Partial unique index on the normalized route scope for current approved rows. Close and replace by transaction with expected revision. Separate the decision interval from the competition's kickoff interval `[seasonFrom,seasonUntil)`. A historical study selects the right edition and pins what mapping was known at the cutoff. Provider merges get a new revision; never rewrite old captures.
+- **Resolution:** keep account entitlement checks in runtime, not as permanent league truth. Fixture decisions reference `routeId`, `routeRevision` and the reviewed team alias version. Revalidate ordered identities and kickoff on reschedule. A route permits a league request, not an automatic match join. Freeze both link revisions with each backfill manifest and analytical join.
+
+### Coordination state
+
+Use `football_runtime` for shared control, not one document per process. The [coordinator protocol](5df_request_coordinator.md#shared-budget-and-restart-safety) specifies state transitions. Examples below use non-secret identifiers; encode compound components without collisions.
+
+| `_id` namespace | Fields and invariants |
+|---|---|
+| `config:<account>:<revision>` / `head:<account>` | Immutable policy body (`plan`, `catalogVersion`, `budgetPercent`, schedule, dispatch, sections), actor, reason, previous revision and effective time. Unique revision; a single current pointer advances with expected revision. Keep old revisions for audit, never TTL. Store the preset key, not editable copies of provider limits. |
+| `change:<token>` / `session:<token>` | Expiring draft, authenticated actor, scope, proposed diff, expected account/rule revisions, verification and forecast references, expiry, consumed state and resulting revision. Interactive state additionally binds chat, message, step and prompt. Enforce expiry on use; TTL only cleans up. |
+| `intent:<provider>:<hkjcMatchId>` | Parent watch IDs and revisions/fingerprints, manual selection IDs, resolved schedule, policy and kickoff revisions, route and fixture references, blocked reason and next due time. Merge all parents; use a provider fixture key for standalone work and unify on approval. |
+| `slot:<provider>:<fixtureId>:<phase>:<anchor>` | One logical live UTC instant or final/recheck deadline per game; `plannedAt`, `dueAt`, `state`, `attempt`, `requestRef`, `completedAt`, `skipReason`. Carry FT anchor, source and deadlines on the durable intent. Rebase only future slots. |
+| `page:<account>:<requestKey>` | Normalized query, page number, freshness generation, state, `owner`, `leaseUntil`, increasing `fence`, `attemptId`, `sentAt`, `receivedAt`, `acquisitionId`, `hasMore` and progress. Slot records reference the page, not an unbounded subscriber array. Persist selected raw captures before marking the page complete. |
+| `quota:<account>` | Applied config revision, observed plan, verification expiry, bounded reservation timestamps and attempt IDs, observed limits and provider remaining/reset hints, `blockedUntil` and safety margin. Share across all keys. Serialize admission against this record using MongoDB server time, transactionally with the fenced page transition to `sending`. Never reset at startup or plan change. Retain the longest required usage horizon across presets; for large histories use bounded time buckets under the same serialized account gate. |
+| `run:<runId>` / `item:<runId>:<fixtureId>` | Frozen scope and range, revisions, cutoff, page cursor, counts and status; individual item results permit idempotent resume. Keep entitlement cache separate under `access:<account>:<leagueId>` with check and expiry times. |
+
+Index `(kind, state, dueAt)` and `(kind, state, leaseUntil)` for dispatch and recovery. Require majority-committed writes and transactions. Claim by conditional update; stale owners cannot finalize. States: `queued → claimed → sending → received → done`; defer before send, or mark `uncertain` on lost acknowledgement. Durable receipt means all selected raw items and page progress are recoverable. Never auto-reclaim `sending` as unsent. An expired lease alone does not authorize another call. Retain completed keys beyond the relevant retry, restart and freshness horizons. Use TTL on `purgeAt` only for safe terminal records, never active reservations, unresolved attempts, approvals, incomplete runs or outstanding finals. No API keys or authorization headers in any key, payload or log.
+
+**Settings transaction:** CLI and Telegram share one apply path. Revalidate actor, expiry, preview, parent and account revision. Commit the immutable revision, current pointer, consumed change ID, quota revision fence and durable replan marker together. Include the quota document in every admission transaction to serialize it against settings changes. A losing writer must reload. Apply tighter limits immediately without erasing recent reservations. Retain the previous catalog definition by version for replay. Replan only unsent work and never use a revision as a new logical slot key. Store only the non-secret subset of `/status`; exclude the `key` object.
+
+**Operating controls:** record `plannedAt`, `sendBy`, actual request and receipt times, `attemptId`, skip reason and the applied policy revision. Use the live deadline only for admission; it does not prove data freshness. For historical analysis, pin the age/skew policy with the query result. Store per-issue notification timestamps and recovery state under `alert:<account>:<issue>:<scope>` if cooldowns are enabled. An operational TTL must never purge source data. See [control rationale and retention gates](5df_controls.md#operating-controls-and-rationale).
 
 ### Fixture identity and links
 
@@ -38,26 +68,26 @@ Use regular MongoDB collections for the five collections below. Transient schedu
 
 ### Capture envelope
 
-`football_captures` holds provider, endpoint family, API version, `sourceSchema`, shape fingerprint, capture format version, sanitized request scope, batch/page reference, `acquisitionId`, `itemKey`, `fixtureId`, `ruleRefs[]` (ID + revision), mode (`live`, `manual`, `backfill`), `requestedAt`, `receivedAt`, payload digest, raw fixture object and processing state. Never store authorization headers or credentials.
+`football_captures` holds provider, endpoint family, API version, `sourceSchema`, shape fingerprint, capture format version, sanitized request scope, account-neutral query fingerprint, request/page reference, planned UTC slot, scope, account policy, catalog and route revisions, effective cadence and timing source, `acquisitionId`, `itemKey`, `fixtureId`, `ruleRefs[]` (type, ID + revision or fingerprint), mode (`live`, `manual`, `backfill`), `requestedAt`, `receivedAt`, payload digest, raw fixture object and processing state. Never store authorization headers or credentials.
 
 - Split batch rows, preserving original IDs and fields. Single and batch responses normalize into the same core; retain the endpoint and included sections to distinguish absent from empty. For invalid rows use page and ordinal as fallback item key, null fixture reference and quarantine; no normalized output. Store malformed page evidence separately from valid rows using the same envelope and a page-scoped key.
-- Allocate an acquisition ID per response and reuse it for persistence retries. A fresh API response is a new observation, even when its content is identical. Coalesce overlapping rules **before** sending requests. Use raw digests to detect inconsistent retries, not to erase repeat polls. A manual fetch has no rule refs unless explicitly requested.
+- Allocate an acquisition ID per response and reuse it for persistence retries. A fresh API response is a new observation, even when its content is identical. Coalesce overlapping rules **before** sending requests. Use raw digests to detect inconsistent retries, not to erase repeat polls. A manual consumer records its own request ID; retain all authorizing rule and mapping revisions for a shared acquisition.
 - Persist raw data first. Validate, then idempotently create or reference a snapshot and record the processing outcome. A crash between writes leaves a recoverable pending capture. Replay never calls the provider. Quarantine malformed rows with field paths and reason, not a partially valid training row.
 
 ## Capture modes and final revisions
 
-Approved policy, not yet deployed. The [delivery plan](5df_implementation_plan.md) defines scheduling, verification and rollout. **A check is not necessarily a new analytical snapshot.**
+Approved policy, not yet deployed. The [delivery plan](5df_implementation_plan.md) defines scheduling, verification and rollout. **A check is not necessarily a new analytical snapshot.** These offsets are configurable defaults. Eligibility and timing use the pinned policy, not hardcoded values.
 
 | `football_rules.captureMode` | Live | Initial final | Correction check |
 |---|---|---|---|
 | `FINAL_ONLY` | None | Once for completed historical fixtures; FT + 15 min for new ones | None scheduled |
-| `LIVE_AND_FINAL` | Every 300 seconds during play | FT + 15 min | FT + 24 h |
+| `LIVE_AND_FINAL` | Independent interval (Pro starts at 120 s) or follow odds | FT + 15 min | FT + 24 h |
 | `FINAL_WITH_RECONCILIATION` | None | FT + 15 min | FT + 24 h |
 
-- **Rules:** store `schedule.liveSeconds`, `finalDelayMinutes`, `recheckHours` and `sections` on the rule revision. Inapplicable schedule fields are null. The four target competitions use live plus final for future games. Season backfills use final only. Manual one-off reads do not create schedules.
-- **Deadlines:** retain `finishedAnchorAt` with `anchorSource` (`provider` or `first_observed`), `finalDueAt` and nullable `recheckDueAt` in durable `football_runtime` work records. Both deadlines use the same anchor. These are operational fields, never an assertion of exact event time.
+- **Rules:** Store sparse `schedule` overrides (`mode`, `liveSeconds`, `finalDelayMinutes`, `recheckHours`) and applicable `sections` on the football rule revision, not on the HKJC job. Missing means inherit, null means inapplicable. Pin resolved values on each intent. Account limits never belong to a rule. Every monitored HKJC odds game inherits live plus final once enabled. Separate football policies may add selected games but cannot downgrade odds coverage. Historical imports default to final only. Saved one-off odds fetches enroll their match; one-off football reads do not.
+- **Deadlines:** retain `finishedAnchorAt` with `anchorSource` (`provider` or `first_observed`), `finalDueAt` and nullable `recheckDueAt` in durable `football_runtime` work records. Both deadlines use the same anchor. These are operational fields, never an assertion of exact event time. At the configured offset (default +24 h) the recheck becomes eligible for spare quota, not guaranteed dispatch. Persist deferral lag. Initial finals remain protected.
 - **Capture audit:** distinguish acquisition `mode` from rule `captureMode` and `phase` (`live`, `final`, `recheck`). A manual or backfill acquisition can check a final. Record `slotKey`, `checkedAt`, result (`created`, `unchanged`, `revised`, `quarantined`) and linked `snapshotId` for each processed projection version. Record failed requests separately in runtime state. Persist the raw response even for an unchanged check. Replays preserve old audit outcomes.
-- **Live samples:** keep one snapshot per successful due slot, even when statistics do not change. A quiet interval differs from a failed poll. Use a unique partial index on `(fixtureId, slotKey, schemaVersion, mapperVersion)` for live snapshots. Share slots across overlapping rules; retries reuse the logical slot. Distinct manual live observations use their own request IDs. Never fabricate missed samples.
+- **Live samples:** keep one snapshot per successful due slot, even when statistics do not change. A quiet interval differs from a failed poll. Use a unique partial index on `(fixtureId, slotKey, schemaVersion, mapperVersion)` for live snapshots. Share slots across overlapping rules; retries reuse the logical slot. Manual consumers sharing a scheduled response reuse its slot; distinct manual observations use their own request IDs. Never fabricate missed samples.
 - **Final series:** use a partial unique index on `(fixtureId, schemaVersion, mapperVersion, finalRevision)` for final snapshots. The first valid final is revision 1, separate from any live sample even when totals agree. Later revisions point to their predecessor. A final-only backfill that encounters an existing final uses the same comparison policy. Never sum revisions.
 
 ### Change detection and audit
@@ -129,4 +159,4 @@ Example: a new provider field first lands in `extensions.fiveDf`. After confirmi
 
 An offline backfill received today cannot show what was known live yesterday. Separate retrospective outcomes from point-in-time features. For each study record cutoff, mapping revision, input versions and accepted staleness. Keep BSON UTC timestamps; convert to Asia/Hong_Kong only for display.
 
-**Storage guardrails:** validate core with typed models and MongoDB validators. Reject executable or unsafe extension keys; bound extension size (proposed 64 KiB per snapshot). Quarantine oversized content before MongoDB's 16 MiB document limit, keeping a digest and safe diagnostic. Never silently truncate. Measure raw + repeated timeline growth during the pilot. No automatic deletion or TTL until an archive, restoration test and retention decision exist.
+**Storage guardrails:** validate core with typed models and MongoDB validators. Reject executable or unsafe extension keys; bound extension size (proposed 64 KiB per snapshot). Quarantine oversized content before MongoDB's 16 MiB document limit, keeping a digest and safe diagnostic. Never silently truncate. Measure raw + repeated timeline growth during the pilot. No automatic research-data deletion or TTL until an archive, restoration test and retention decision exist.

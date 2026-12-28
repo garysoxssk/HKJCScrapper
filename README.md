@@ -12,7 +12,7 @@ Fetches football match odds from Hong Kong Jockey Club's GraphQL API using a **r
 **Status**: Phase 8 complete (scheduler + entry point). Milestone 2 reached -- full rule-based pipeline running end-to-end.
 
 ### Module II — 5DF football collection [DESIGN APPROVED · NOT IMPLEMENTED]
-The [collection plan](docs/5df_implementation_plan.md) uses 5DollarFootballAPI (5DF) for historical finals and five-minute live samples. Capture the final at FT + 15 minutes, check at FT + 24 hours and retain changes as revisions. See the [API guide](docs/5df_api_guide.md), [MongoDB design](docs/5df_database.md) and [diagram](docs/5df_database.jpg).
+The [collection plan](docs/5df_implementation_plan.md) uses 5DollarFootballAPI (5DF) for historical finals and configurable live samples (Pro starting interval: two minutes) for every odds-covered match. By default capture the final at FT + 15 minutes, recheck from FT + 24 hours using spare quota and retain changes as revisions. See the [API guide](docs/5df_api_guide.md), [MongoDB design](docs/5df_database.md) and [diagram](docs/5df_database.jpg). The [request coordinator](docs/5df_request_coordinator.md) batches by approved league and shares quota across workers. See the [HKJC → 5DF ID audit](docs/5df_tournament_mapping.md). See the [Pro season audit](docs/5df_pro_audit.md) and [planned CLI and Telegram controls](docs/5df_controls.md).
 
 ### Module III - Machine Learning & Data Analytics [NOT STARTED]
 Analyzes historical odds and match events to find profitable patterns, builds predictive models, and backtests strategies. Produces actionable signals like "bet CHL High when X condition is met at odds > Y".

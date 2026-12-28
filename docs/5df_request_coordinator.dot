@@ -1,0 +1,44 @@
+// dot -Tjpg docs/5df_request_coordinator.dot -o docs/5df_request_coordinator.jpg
+digraph Coordinator {
+  graph [bgcolor="#0B1425", pad=0.38, ranksep=0.37, nodesep=0.56, dpi=180,
+         fontname="Arial", fontcolor="#EDF5FF", labelloc=t, splines=polyline,
+         label=<<FONT POINT-SIZE="13" COLOR="#67DECE"><B>HKJC   /   MODULE II     +     PROPOSED DESIGN</B></FONT><BR/>
+         <FONT POINT-SIZE="27"><B>5DF request coordinator</B></FONT><BR/>
+         <FONT POINT-SIZE="14" COLOR="#B7C6DB">One schedule per match. One request per league, window and page.</FONT><BR/><BR/>>]
+  node [shape=box, style="filled,rounded", fontname="Arial", fontsize=15, color="#579BD3", fillcolor="#142C47", fontcolor="#F1F7FF", penwidth=1.45, margin="0.20,0.12",width=3.9]
+  edge [color="#96B3D6", penwidth=1.5, arrowsize=0.75, fontname="Arial", fontsize=12, fontcolor="#D8E5F7"]
+  start [group=A,label="HKJC odds coverage\nRules or saved one-off fetch"]
+  odds [group=B,label="HKJC odds jobs\nKeep market schedules independent"]
+  due [group=A,label="One live + final schedule per game\nPro starts at 2 min; timing editable"]
+  other [group=B,label="CLI / Telegram settings + requests\nRechecks and backfills if enabled"]
+  scope [group=A,label="Approved league and access?\nCheck scope, phase and entitlement",fillcolor="#10413F",color="#5BE1CC"]
+  hold [group=B,label="Hold affected 5DF work\nReview mapping or plan; odds continue",fillcolor="#443229",color="#F9C77C"]
+  batch [group=A,label="Batch by league, window and page\nWait cap: 2 s by default"]
+  lock [group=A,label="MongoDB: new request?\nClaim once across ECS tasks",fillcolor="#10413F",color="#5BE1CC"]
+  reuse [group=B,label="Join or reuse existing result\nDo not resend uncertain attempts",fillcolor="#28223F",color="#C5ACFF"]
+  budget [group=A,label="MongoDB: quota available?\nPreset + local cap + live reserve",fillcolor="#10413F",color="#5BE1CC"]
+  wait [group=B,label="Defer until budget returns\nSkip expired live slots (default 30 s)",fillcolor="#443229",color="#F9C77C"]
+  get [group=A,label="Mark sent, then call 5DF\nOne timed request per page"]
+  next [group=B,label="More pages or retry?\nQueue through both gates again"]
+  save [group=A,label="Keep only selected fixtures\nSave captures and page checkpoint"]
+  out [group=A,label="Project once per observation\nLive samples or changed finals",fillcolor="#10413F",color="#5BE1CC"]
+  note [group=B,label="Join only past observations\nCheck both ages and time gap",fillcolor="#28223F",color="#C5ACFF"]
+  {rank=same; start; odds} {rank=same; due; other} {rank=same; scope; hold}
+  {rank=same; lock; reuse} {rank=same; budget; wait} {rank=same; save; next} {rank=same; out; note}
+  start -> odds [label=" parallel "]
+  start -> due -> scope
+  other -> scope
+  scope -> hold [label=" no ",color="#F9C77C"]
+  scope -> batch [label="  yes"]
+  batch -> lock
+  lock -> reuse [label=" no ",color="#C5ACFF"]
+  lock -> budget [label="  yes"]
+  budget -> wait [label=" no ",color="#F9C77C"]
+  budget -> get [label="  yes"]
+  get -> save -> out
+  save -> next [style=dashed]
+  out -> note [style=dashed]
+  odds -> other -> hold -> reuse -> wait -> next -> note [style=invis]
+  footer [shape=plain,width=0,style="",fontsize=14,fontcolor="#67DECE",label="Editable defaults: first final at FT + 15 min.   Recheck from FT + 24 h with spare quota."]
+  out -> footer [style=invis]; note -> footer [style=invis]
+}

@@ -65,11 +65,12 @@ A complete system for football betting analytics: crawl HKJC odds and 3rd party 
 
 **Source:** 5DollarFootballAPI (5DF) for fixture events and match statistics. Module I remains the HKJC odds source. Store typed home/away metrics and ordered events under `football_snapshots.core`, with provider-specific JSON extensions and separate replayable captures.
 
-- Backfill finished games once (`FINAL_ONLY`), using expanded batch requests. Verify Pro entitlement and full current-season coverage before importing; no subscription or import is assumed.
-- Future Premier League, La Liga, Champions League and A-League Men games: `LIVE_AND_FINAL` every five minutes while live, final at FT + 15 minutes, check for corrections at FT + 24 hours. `FINAL_WITH_RECONCILIATION` skips live polls. Unchanged checks do not duplicate finals.
+- Backfill finished games once (`FINAL_ONLY`) using expanded requests. The [Pro audit](5df_pro_audit.md) reached opening rounds; reconcile results and confirm a manifest before importing.
+- Every odds-covered game inherits `LIVE_AND_FINAL` once enabled. Configure independent football timing (Pro starting interval: two minutes) or follow planned odds slots. With default offsets, protect the first final at FT + 15 minutes, and use spare quota for FT + 24 h corrections and backfill. Standalone rules may skip live polls. Unchanged checks do not duplicate finals.
+- Batch by approved league, window and page. Share MongoDB request ownership, budget and recovery across ECS, CLI and Telegram. Run football and odds independently against the same kickoff clock.
 - Approve a cross-reference using competition, team identities and UTC kickoff. Store match minute separately from observed UTC availability. A retrospective timeline cannot establish the precise wall-clock time of the fifth corner or its executable CHL price.
 
-See [5DF manual](5df_api_guide.md), [schema](5df_database.md), [diagram](5df_database.jpg) and [implementation plan](5df_implementation_plan.md).
+See [5DF manual](5df_api_guide.md), [schema](5df_database.md), [diagram](5df_database.jpg) and [implementation plan](5df_implementation_plan.md). See also the [coordinator flow](5df_request_coordinator.md) and [tournament audit](5df_tournament_mapping.md). [Account presets, CLI and Telegram menus](5df_controls.md) govern timing and budget without changing odds jobs.
 
 ---
 

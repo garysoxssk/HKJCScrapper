@@ -54,7 +54,7 @@ print("More pages:", body["pagination"]["has_more"])
 |---|---|
 | `/status` | Account plan, limits and usage; check before a backfill. [1] |
 | `/countries`, `/leagues?country=GB-ENG&search=Premier`, `/leagues/{id}` | Resolve IDs, names and supported seasons. [1] |
-| `/fixtures?status=live&include=events,stats` | Currently live matches across entitled leagues; live ignores the date window. [2] |
+| `/fixtures?league=4160026622&status=live&include=events,stats` | One league in play; live ignores the date window. Omitting `league` spans entitled leagues and is not used by the coordinator. [2] |
 | `/fixtures?league=4160026622&start_time={start}&end_time={end}&include=events,stats` | One kickoff window, at most 24 hours; default today UTC. [2] |
 | `/leagues/{id}/fixtures?status=finished&order=asc&include=events,stats` | Historical batch. Add `season` or bounded timestamps; no 24-hour cap. [11] |
 | `/teams/{id}`, `/teams/{id}/fixtures` | Team reference and match history. [1] |
@@ -65,6 +65,8 @@ print("More pages:", body["pagination"]["has_more"])
 | `/fixtures/{id}/odds/history?bookmaker=hkjc&market=asian` | Tick history, one bookmaker and market at a time, subject to plan and coverage. [7] |
 
 **Project league IDs:** EPL `4160026622`, La Liga `4212821298`, A-League Men `813011793`, UEFA Champions League `2187079931` and `1318331555` including qualifying. Verify the phase via `/leagues/{id}`. Store IDs as strings or 64-bit integers, not signed 32-bit. [9]
+
+**Tournament filter tested 2026-12-28:** `league` takes one ID. EPL `status=all` returned HTTP 200; `league=4160026622,4212821298` returned 404 `league_not_found`. Use one request per approved league, compatible window and page. Combine live and due finished games with `status=all` and local selection. See the [HKJC ID audit](5df_tournament_mapping.md) and [batch examples](5df_request_coordinator.md#batch-contract).
 
 ### Batch vs single response
 
@@ -135,18 +137,18 @@ Quota is shared across keys. No separate daily/monthly pool on standard plans. M
 
 ## Project policy and dated access check
 
-Our [collection plan](5df_implementation_plan.md) uses one final per historical game, not one request per game. Batch by league with `include=events,stats`; one expanded page can cover 50 matches. For future games, collect five-minute live samples plus a final at FT + 15 minutes. Recheck at FT + 24 hours and append a [new final revision](5df_database.md) only for a meaningful change. These are project choices, not 5DF delivery guarantees.
+Our [collection plan](5df_implementation_plan.md) uses one final per historical game, not one request per game. Batch by league with `include=events,stats`; one expanded page can cover 50 matches. For every odds-covered game, use [configurable sampling](5df_controls.md) (Pro starting interval: two minutes, independent of HKJC) plus a final by default at FT + 15 minutes. Use spare quota to recheck from FT + 24 hours and append a [new final revision](5df_database.md) only for a meaningful change. These are project choices, not 5DF delivery guarantees. Route all callers through the [shared account coordinator](5df_request_coordinator.md); backfill also uses spare quota only.
 
 **EPL check on 2026-12-28 (Free):** `season=26/27&status=finished&order=asc` on `/leagues/4160026622/fixtures` returned 120 distinct finished fixtures over two unexpanded pages, starting 10 October. Explicit August and September month windows returned 403. The [provider's EPL coverage report](https://5dollarfootballapi.com/docs/data-quality/4160026622.json) then listed 169 finished games starting 22 August, a gap of 49. These are dated counts, not a permanent cutoff. A successful season query alone does not establish full coverage.
 
-Pro activation and a new season audit are pending. Verify the earliest round, all pages, finished fixture IDs and field completeness before importing. League-wide statistics coverage does not guarantee xG for each game. Final data cannot recreate five-minute historical samples. [5][8][11]
+**Pro check on 2026-12-29 HKT:** `/status` returned `pro`, 10 requests per 60 s. The [read-only Pro audit](5df_pro_audit.md) returned 170 EPL finals from the opening round, 499 across the four main leagues and 90 additional UCL qualifiers. This is access evidence, not independent verification of every fixture. Preserve xG gaps and timeline discrepancies. No import performed.
 
 ## Research checks before backtesting
 
-1. Map 5DF fixture IDs to HKJC IDs using competition, normalized home/away names and UTC kickoff. Review ambiguous matches and reschedules. Never join on team names alone.
+1. Confirm the HKJC tournament edition and phase against a reviewed 5DF league first. Map 5DF fixture IDs to HKJC IDs using competition, normalized home/away names and UTC kickoff. Review ambiguous matches and reschedules. Never join on team names alone.
 2. For a decision at time T, use only observations received by T. Join the latest prior HKJC snapshot, record its age and reject stale prices. Five-minute odds sampling cannot price an event to the second. Never substitute Bet365 prices for HKJC execution.
 3. Validate coverage per league. In one project check of 50 finished EPL fixtures, one team-level corner timeline disagreed with its total and seven games showed 0/0 possession. These are sample findings, not provider-wide error rates.
-4. Free-key checks succeeded for batch events/stats and single Bet365 odds. Batch odds, HKJC odds and price history returned HTTP 403. Paid coverage above is documented, not verified with a paid key.
+4. Free-key checks succeeded for batch events/stats and single Bet365 odds. Batch odds, HKJC odds and price history returned HTTP 403. After upgrade, Pro allowed Bet365 batch odds but not the tested HKJC prices or Bet365 tick history. See the [Pro results](5df_pro_audit.md).
 
 Football data by [5DollarFootballAPI](https://5dollarfootballapi.com/). Check attribution and redistribution terms before publishing. [1]
 
