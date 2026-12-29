@@ -309,6 +309,31 @@ class TestSchedulerErrorNotifications:
         scheduler.tg = tg
         return scheduler
 
+    def test_five_market_fetch_scopes_graphql_by_internal_match_id(self, sample_response_data):
+        from unittest.mock import MagicMock
+        from hkjc_scrapper.client import HKJCGraphQLClient
+
+        scheduler = self._make_scheduler(tg=MagicMock())
+        scheduler.client = HKJCGraphQLClient(scheduler.settings)
+        target = sample_response_data["data"]["matches"][0]
+        markets = ["HAD", "HIL", "HDC", "CHL", "HHA"]
+
+        def post(payload, op_name):
+            if not payload["variables"]["matchIds"]:
+                return {"errors": [{"message": "Invalid queration arguments. Try double-checking it!"}],
+                        "data": {"matches": None}}
+            return {"data": {"matches": [target]}}
+
+        scheduler.client._post_graphql = MagicMock(side_effect=post)
+        scheduler.db.save_matches.return_value = {"matches_upserted": 1, "odds_snapshots": 5}
+        scheduler.execute_fetch(target["id"], target["frontEndId"], markets)
+        variables = scheduler.client._post_graphql.call_args.args[0]["variables"]
+        assert variables["matchIds"] == [target["id"]]
+        assert variables["fbOddsTypes"] == variables["fbOddsTypesM"] == markets
+        scheduler.db.save_matches.assert_called_once()
+        scheduler.tg.notify_fetch.assert_called_once()
+        scheduler.tg.notify_error.assert_not_called()
+
     def test_execute_fetch_notifies_tg_on_error(self):
         from unittest.mock import MagicMock
         tg = MagicMock()

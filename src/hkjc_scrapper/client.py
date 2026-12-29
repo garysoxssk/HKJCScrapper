@@ -293,7 +293,9 @@ class HKJCGraphQLClient:
         self,
         odds_types: list[str],
         start_index: Optional[int] = None,
-        end_index: Optional[int] = None
+        end_index: Optional[int] = None,
+        *,
+        match_id: Optional[str] = None,
     ) -> dict:
         """
         Fetch detailed match list with odds.
@@ -302,6 +304,7 @@ class HKJCGraphQLClient:
             odds_types: List of odds type codes to fetch (e.g., ["HAD", "HHA"])
             start_index: Starting index for pagination
             end_index: Ending index for pagination
+            match_id: Internal HKJC fixture ID for a single-match request
 
         Returns:
             JSON response as dict
@@ -318,7 +321,7 @@ class HKJCGraphQLClient:
             "startDate": None,
             "endDate": None,
             "tournIds": None,
-            "matchIds": None,
+            "matchIds": [match_id] if match_id else None,
             "tournId": None,
             "tournProfileId": None,
             "subType": None,

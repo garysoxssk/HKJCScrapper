@@ -746,6 +746,7 @@ class MatchScheduler:
             raw = call_with_retry(
                 lambda: self.client.send_detailed_match_list_request(
                     odds_types=odds_types,
+                    match_id=match_id,  # HKJC rejects broad five-market queries.
                 ),
                 op_name=f"fetch {front_end_id}",
                 settings=self.settings,
